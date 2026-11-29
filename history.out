@@ -1,0 +1,63 @@
+    1  ping -c 4 8.8.8.8 > ~/ping.out
+    2  dnf update -y
+    3  dnf install nginx libcap-ng-utils -y
+    4  dnf download tcpdump -destdir=/tmp
+    5  dnf download tcpdump --destdir=/tmp
+    6  rpm -ivh /tmp/tcpdump-*.rpm
+    7  rpm -ivh /tmp/tcpdump-4.99.5-1.red80.x86_64.rpm
+    8  dnf history >~/dnf.out
+    9  poweroff
+   10  lsblk
+   11  poweroff
+   12  lsblk
+   13  echo -e "n\np\n1\n\n\nw\"| fdisk /dev/sdb
+mkfs.ext4 -L MEPHI_WEB /dev/sdb1
+lsblk
+   14  fdisk /dev/sdb
+   15  mkfs.ext4 -L MEPHI_WEB /dev/sdb1
+   16  lsblk
+   17  mkdir -p /mephi-web
+   18  echo "LABEL=MEPHI_WEB /mephi-web ext4 defaults 0 2" >> /etc/fstab
+   19  mount -a
+   20  df -h | grep mephi
+   21  systemctl start nginx
+   22  systemctl enable nginx
+   23  journalctl -u nginx -b > ~/journalctl.out
+   24  groupadd -g 4444 curators
+   25  groupadd devs
+   26  useradd -u 5501 -G devs -m user1
+   27  useradd -u 5502 -G devs -m user2
+   28  useradd -u 5503 -G devs -m user3
+   29  useradd -G curators -s /sbin/nologin curator1
+   30  useradd -G curators -s /sbin/nologin curator2
+   31  mkdir -p /data/mephi-2026
+   32  chgrp devs /data/mephi-2026
+   33  chgrp 770 /data/mephi-2026
+   34  setfac1 -R -m g:curators:r-x /data/mephi-2026
+   35  setfacl -R -m g:curators:r-x /data/mephi-2026
+   36  setfacl -R -d -m g:curators:r-x /data/mephi-2026
+   37  setcap cap_net_raw,cap_net_admin=eip /usr/sbin/tcpdump
+   38  getcap /usr/sbin/tcpdump > ~/getcap.out
+   39  sudo -u user1 /usr/sbin/tcpdump -c 1 -w /dev/null
+   40  semanage fcontext -a -t httpd_sys_content_t "/mephi-web(/.*)?"
+   41  dnf install policycoreutils-python-utils -y
+   42  semanage fcontext -a -t httpd_sys_content_t "/mephi-web(/.*)?"
+   43  restorecon -Rv /mephi-web
+   44  getenforce > ~/getenforce.out
+   45  chage -M 90 user1 user2 user3 curator1 curator2
+   46  chage -M 90 user1
+   47  chage -M 90 user2
+   48  chage -M 90 user3
+   49  chage -M 90 curator1
+   50  chage -M 90 curator2
+   51  echo "minlen - 12" >> /etc/security/pwquality.conf
+   52  sed -i 's|root /usr/share/nginx/html;|root /mephi-web;|' /etc/nginx/nginx.conf
+   53  systemctl restart nginx
+   54  echo "Hello from Student: M265213" > /mephi-web/index.html
+   55  curl http://localhost/ > ~/curl.out
+   56  cat ~/curl.out
+   57  nano /etc/nginx/nginx.conf
+   58  systemctl restart nginx
+   59  curl http://localhost/ > ~/curl.out
+   60  cat ~/curl.out
+   61  history > ~/history.out
